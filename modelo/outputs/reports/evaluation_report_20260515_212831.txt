@@ -1,0 +1,36 @@
+======================================================================
+REPORTE DE EVALUACIÓN — MODELO DE HUMEDAD DEL SUELO
+======================================================================
+Fecha: 2026-05-15 21:41:44
+Timestamp: 20260515_212831
+
+MEJOR MODELO: RANDOM_FOREST
+
+MÉTRICAS EN TEST POR HORIZONTE:
+--------------------------------------------------
+
+  XGBOOST:
+    h= 3d: MAE=4.640mm  RMSE=8.294mm  R²=0.767  MAPE=6.7157%
+    h= 7d: MAE=6.965mm  RMSE=11.326mm  R²=0.566  MAPE=9.8838%
+    h=14d: MAE=8.307mm  RMSE=12.491mm  R²=0.474  MAPE=11.6405%
+    h=30d: MAE=10.506mm  RMSE=14.578mm  R²=0.286  MAPE=14.8203%
+
+  LIGHTGBM:
+    h= 3d: MAE=4.561mm  RMSE=8.273mm  R²=0.768  MAPE=6.5557%
+    h= 7d: MAE=6.796mm  RMSE=11.560mm  R²=0.548  MAPE=9.3167%
+    h=14d: MAE=7.905mm  RMSE=12.629mm  R²=0.462  MAPE=10.7168%
+    h=30d: MAE=10.541mm  RMSE=14.768mm  R²=0.268  MAPE=14.8971%
+
+  RANDOM_FOREST:
+    h= 3d: MAE=4.598mm  RMSE=7.981mm  R²=0.784  MAPE=6.6538%
+    h= 7d: MAE=7.139mm  RMSE=10.506mm  R²=0.627  MAPE=10.5246%
+    h=14d: MAE=8.436mm  RMSE=11.983mm  R²=0.516  MAPE=12.2946%
+    h=30d: MAE=9.589mm  RMSE=12.981mm  R²=0.434  MAPE=14.0877%
+
+  CATBOOST:
+    h= 3d: MAE=5.033mm  RMSE=8.281mm  R²=0.768  MAPE=7.6098%
+    h= 7d: MAE=7.167mm  RMSE=11.365mm  R²=0.563  MAPE=10.309%
+    h=14d: MAE=8.267mm  RMSE=12.132mm  R²=0.504  MAPE=11.9579%
+    h=30d: MAE=9.867mm  RMSE=14.230mm  R²=0.320  MAPE=13.8027%
+
+======================================================================

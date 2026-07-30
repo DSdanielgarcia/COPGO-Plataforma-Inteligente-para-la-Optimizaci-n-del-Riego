@@ -1,0 +1,56 @@
+name: copgo
+description: Sistema de riego inteligente con IA para zonas áridas del norte de México.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+  # HTTP / API
+  dio: ^5.4.0
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^13.2.0
+
+  # Local storage / cache
+  hive_flutter: ^1.1.0
+
+  # Charts
+  fl_chart: ^0.67.0
+
+  # MQTT (sensores ESP32)
+  mqtt_client: ^10.2.1
+
+  # Push notifications
+  firebase_core: ^2.27.1
+  firebase_messaging: ^14.8.2
+  cloud_firestore: ^4.17.2
+
+  # Utilities
+  intl: ^0.19.0
+  equatable: ^2.0.5
+  shared_preferences: ^2.2.3
+  json_annotation: ^4.9.0
+  geolocator: ^12.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.9
+  riverpod_generator: ^2.4.0
+  json_serializable: ^6.8.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

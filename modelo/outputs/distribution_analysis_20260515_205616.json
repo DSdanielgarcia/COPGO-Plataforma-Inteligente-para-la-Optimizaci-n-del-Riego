@@ -1,0 +1,47 @@
+{
+  "PRECIP": {
+    "skewness": 5.275,
+    "kurtosis": 35.36,
+    "zero_percentage": 81.59,
+    "min": 0.0,
+    "max": 36.0,
+    "recommended_transform": "log1p",
+    "reason": "Alta asimetría con muchos ceros (ej. PRECIP)"
+  },
+  "TEMP": {
+    "skewness": -0.142,
+    "kurtosis": -0.982,
+    "zero_percentage": 0.21,
+    "min": 0.0,
+    "max": 31.5,
+    "recommended_transform": "none",
+    "reason": "Distribución aproximadamente normal"
+  },
+  "RS": {
+    "skewness": -0.056,
+    "kurtosis": -0.608,
+    "zero_percentage": 0.0,
+    "min": 2.3,
+    "max": 32.83,
+    "recommended_transform": "none",
+    "reason": "Distribución aproximadamente normal"
+  },
+  "WS": {
+    "skewness": 2.021,
+    "kurtosis": 4.994,
+    "zero_percentage": 0.0,
+    "min": 2.556,
+    "max": 32.724000000000004,
+    "recommended_transform": "log1p",
+    "reason": "Distribución fuertemente asimétrica"
+  },
+  "Humedad_mm": {
+    "skewness": 1.413,
+    "kurtosis": 1.182,
+    "zero_percentage": 0.0,
+    "min": 46.08,
+    "max": 100.38,
+    "recommended_transform": "robust_scale",
+    "reason": "Distribución moderadamente asimétrica"
+  }
+}

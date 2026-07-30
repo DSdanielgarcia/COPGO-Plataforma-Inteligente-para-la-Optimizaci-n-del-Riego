@@ -1,0 +1,191 @@
+# ============================================================
+# CONFIGURACIÓN CENTRAL DEL PROYECTO
+# Modelo de Predicción de Humedad del Suelo y Riego
+# ============================================================
+
+project:
+  name: "soil_moisture_irrigation_model"
+  version: "1.0.0"
+  description: "Predicción de humedad del suelo y recomendación de riego con ML"
+  seed: 42
+
+# ─── RUTAS ────────────────────────────────────────────────
+paths:
+  data_raw: "data/raw/"
+  data_processed: "data/processed/"
+  models: "models/"
+  outputs: "outputs/"
+  logs: "logs/"
+  reports: "outputs/reports/"
+  figures: "outputs/figures/"
+
+# ─── DATASET ──────────────────────────────────────────────
+data:
+  date_column: "FECHA"
+  target_column: "Humedad_mm"
+  feature_columns:
+    - "PRECIP"
+    - "TEMP"
+    - "RS"
+    - "WS"
+  date_format: "%Y-%m-%d"
+  # Basado en distribuciones observadas
+  physical_bounds:
+    Humedad_mm:
+      min: 20.0
+      max: 120.0
+    PRECIP:
+      min: 0.0
+      max: 200.0
+    TEMP:
+      min: -15.0
+      max: 45.0
+    RS:
+      min: 0.0
+      max: 40.0
+    WS:
+      min: 0.0
+      max: 50.0
+
+# ─── HORIZONTES DE PREDICCIÓN ─────────────────────────────
+forecasting:
+  horizons: [3, 7, 14, 30]   # días
+  forecast_column_prefix: "forecast_h"
+
+# ─── INGENIERÍA DE FEATURES ───────────────────────────────
+features:
+  lags: [1, 3, 7, 14, 30]
+  rolling_windows: [3, 7, 14, 30]
+  use_cyclical_encoding: true
+  use_acumulados: true
+  use_derived: true
+
+# ─── PREPROCESAMIENTO ─────────────────────────────────────
+preprocessing:
+  # Distribución PRECIP muy sesgada → log1p
+  log_transform_columns: ["PRECIP"]
+  # Robust scaling para columnas con outliers
+  robust_scale_columns: ["PRECIP", "RS", "WS"]
+  # Winsorization para eventos extremos
+  winsorize:
+    PRECIP:
+      lower: 0.0
+      upper: 0.99
+    Humedad_mm:
+      lower: 0.01
+      upper: 0.99
+  # Quantile transformer para humedad (distribución sesgada)
+  quantile_transform_columns: []
+  outlier_method: "iqr"   # iqr | zscore | isolation_forest
+  outlier_threshold: 3.5
+
+# ─── ENTRENAMIENTO ────────────────────────────────────────
+training:
+  validation_strategy: "walk_forward"   # walk_forward | timeseries_split
+  n_splits: 5
+  test_size_days: 365          # último año como test
+  validation_size_days: 180    # 6 meses como validación
+  # Sample weights para manejar desequilibrio en humedad baja
+  use_sample_weights: true
+  weight_strategy: "inverse_frequency"  # inverse_frequency | drought_penalty
+  drought_threshold: 55.0      # mm — zona de concentración de datos
+  drought_penalty_factor: 3.0  # penalizar más errores en sequía
+
+# ─── MODELOS ──────────────────────────────────────────────
+models:
+  enabled:
+    - "xgboost"
+    - "lightgbm"
+    - "random_forest"
+    - "catboost"
+    - "ensemble"
+  # Modelo base para selección automática
+  selection_metric: "rmse"   # mae | rmse | r2
+  
+  xgboost:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    min_child_weight: 5
+    tree_method: "hist"
+    early_stopping_rounds: 50
+
+  lightgbm:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.05
+    num_leaves: 31
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    min_child_samples: 20
+    early_stopping_rounds: 50
+    verbose: -1
+
+  random_forest:
+    n_estimators: 300
+    max_depth: 12
+    min_samples_split: 10
+    min_samples_leaf: 5
+    max_features: 0.7
+    n_jobs: -1
+
+  catboost:
+    iterations: 500
+    depth: 6
+    learning_rate: 0.05
+    l2_leaf_reg: 3.0
+    early_stopping_rounds: 50
+    verbose: 0
+
+  lstm:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2
+    sequence_length: 60
+    batch_size: 64
+    epochs: 100
+    learning_rate: 0.001
+
+# ─── CLASIFICACIÓN DE RIEGO ───────────────────────────────
+irrigation:
+  # Thresholds de humedad (mm) para recomendaciones
+  thresholds:
+    ahorro: 75.0       # > 75mm: suelo húmedo, ahorrar agua
+    equilibrio: 62.0   # 62-75mm: equilibrio
+    normal: 52.0       # 52-62mm: riego normal
+    # < 52mm: riego intensivo
+  # Parámetros de riego (ajustar según cultivo)
+  flow_rate_lph: 200     # litros/hora del sistema de riego
+  field_area_m2: 1000    # área del campo en m2
+  # Capacidad de campo y punto de marchitez
+  field_capacity_mm: 100.0
+  wilting_point_mm: 40.0
+
+# ─── MÉTRICAS ─────────────────────────────────────────────
+metrics:
+  regression: ["mae", "rmse", "r2", "mape"]
+  classification: ["accuracy", "f1_macro", "f1_weighted"]
+  per_horizon: true
+
+# ─── LOGGING ──────────────────────────────────────────────
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name} | {message}"
+  rotation: "10 MB"
+  retention: "30 days"
+
+# ─── ESP32 ────────────────────────────────────────────────
+esp32:
+  api_host: "0.0.0.0"
+  api_port: 8000
+  mqtt_broker: "localhost"
+  mqtt_port: 1883
+  mqtt_topic_sensor: "farm/sensors"
+  mqtt_topic_irrigation: "farm/irrigation/command"
+  update_interval_minutes: 60

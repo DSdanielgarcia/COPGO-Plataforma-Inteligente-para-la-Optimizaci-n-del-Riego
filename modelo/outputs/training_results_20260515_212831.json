@@ -1,0 +1,492 @@
+{
+  "timestamp": "20260515_212831",
+  "files_generated": [
+    "outputs//distribution_analysis_20260515_212831.json",
+    "models//cleaner_20260515_212831.pkl",
+    "data/processed//train_clean_20260515_212831.parquet",
+    "models//feature_names_20260515_212831.json",
+    "outputs\\figures\\01_distribuciones.png",
+    "outputs\\figures\\02_correlaciones.png",
+    "outputs\\figures\\06_evolucion_humedad.png",
+    "outputs\\figures\\07_analisis_sequia.png",
+    "outputs//model_comparison_20260515_212831.csv",
+    "outputs\\figures\\05_metricas_por_horizonte.png",
+    "outputs\\figures\\08_walkforward_cv.png",
+    "outputs\\figures\\03_feature_importance_random_forest.png",
+    "outputs\\figures\\04_pred_vs_real_h7_random_forest.png",
+    "outputs//test_predictions_20260515_212831.csv",
+    "outputs\\reports\\evaluation_report_20260515_212831.txt"
+  ],
+  "dataset": {
+    "path": "data\\raw\\dataset.csv",
+    "hash": "cf2554df3b37fc4a90089a4c57bac195",
+    "n_observations": 14571,
+    "date_range": {
+      "start": "1985-01-31T00:00:00",
+      "end": "2026-04-17T00:00:00",
+      "total_days": 15051,
+      "n_observations": 14571
+    },
+    "target_stats": {
+      "mean": 57.47632653901585,
+      "std": 13.89378075752787,
+      "min": 46.08,
+      "max": 100.548,
+      "q25": 46.932,
+      "q50": 51.528,
+      "q75": 63.354,
+      "skewness": 1.442352702952541,
+      "drought_pct": 60.46256262439091
+    }
+  },
+  "split": {
+    "train_size": 14026,
+    "val_size": 180,
+    "test_size": 365
+  },
+  "n_features": 121,
+  "best_model": "random_forest",
+  "model_scores": {
+    "xgboost": 11.672275,
+    "lightgbm": 11.807625,
+    "random_forest": 10.862675,
+    "catboost": 11.501925
+  },
+  "cv_metrics": {
+    "xgboost": {
+      "3": {
+        "mae": 4.1733,
+        "rmse": 6.44712,
+        "r2": 0.7657999999999999,
+        "mape": 6.9652,
+        "std_rmse": 0.347619547206425
+      },
+      "7": {
+        "mae": 6.53848,
+        "rmse": 9.54536,
+        "r2": 0.4764799999999999,
+        "mape": 10.884360000000001,
+        "std_rmse": 1.224856983651561
+      },
+      "14": {
+        "mae": 8.41614,
+        "rmse": 11.13334,
+        "r2": 0.27756,
+        "mape": 14.37584,
+        "std_rmse": 1.6559283288838322
+      },
+      "30": {
+        "mae": 9.5253,
+        "rmse": 12.26012,
+        "r2": 0.12114,
+        "mape": 16.50344,
+        "std_rmse": 1.908051591964955
+      }
+    },
+    "lightgbm": {
+      "3": {
+        "mae": 4.37036,
+        "rmse": 6.7024799999999995,
+        "r2": 0.7451800000000001,
+        "mape": 7.340439999999999,
+        "std_rmse": 0.3565311397339649
+      },
+      "7": {
+        "mae": 6.88246,
+        "rmse": 9.85334,
+        "r2": 0.43998,
+        "mape": 11.61442,
+        "std_rmse": 1.2687165902596216
+      },
+      "14": {
+        "mae": 8.309439999999999,
+        "rmse": 11.4067,
+        "r2": 0.24098000000000003,
+        "mape": 13.953119999999998,
+        "std_rmse": 1.7743907979923699
+      },
+      "30": {
+        "mae": 9.3078,
+        "rmse": 12.532279999999998,
+        "r2": 0.08074,
+        "mape": 15.711939999999998,
+        "std_rmse": 1.9671541967014172
+      }
+    },
+    "random_forest": {
+      "3": {
+        "mae": 4.20662,
+        "rmse": 6.321479999999999,
+        "r2": 0.77202,
+        "mape": 7.03116,
+        "std_rmse": 0.3876431833529387
+      },
+      "7": {
+        "mae": 6.714360000000001,
+        "rmse": 9.41074,
+        "r2": 0.4899,
+        "mape": 11.367180000000001,
+        "std_rmse": 1.0704081774725007
+      },
+      "14": {
+        "mae": 8.04658,
+        "rmse": 10.8962,
+        "r2": 0.30574,
+        "mape": 13.5979,
+        "std_rmse": 1.6382811504744839
+      },
+      "30": {
+        "mae": 9.45698,
+        "rmse": 12.58574,
+        "r2": 0.06902,
+        "mape": 16.28812,
+        "std_rmse": 2.0385068992770177
+      }
+    },
+    "catboost": {
+      "3": {
+        "mae": 4.54344,
+        "rmse": 6.63528,
+        "r2": 0.7492,
+        "mape": 7.704739999999999,
+        "std_rmse": 0.39497225421540666
+      },
+      "7": {
+        "mae": 7.20134,
+        "rmse": 9.72846,
+        "r2": 0.45741999999999994,
+        "mape": 12.40444,
+        "std_rmse": 1.0269408504875048
+      },
+      "14": {
+        "mae": 8.684239999999999,
+        "rmse": 11.33518,
+        "r2": 0.25172,
+        "mape": 15.015019999999998,
+        "std_rmse": 1.5122413873452878
+      },
+      "30": {
+        "mae": 9.9142,
+        "rmse": 12.597460000000002,
+        "r2": 0.06558,
+        "mape": 17.3519,
+        "std_rmse": 1.8471638926743894
+      }
+    }
+  },
+  "test_metrics": {
+    "xgboost": {
+      "3": {
+        "mae": 4.6397,
+        "rmse": 8.2943,
+        "r2": 0.7669,
+        "mape": 6.7157
+      },
+      "7": {
+        "mae": 6.9645,
+        "rmse": 11.3261,
+        "r2": 0.5662,
+        "mape": 9.8838
+      },
+      "14": {
+        "mae": 8.307,
+        "rmse": 12.491,
+        "r2": 0.4739,
+        "mape": 11.6405
+      },
+      "30": {
+        "mae": 10.5056,
+        "rmse": 14.5777,
+        "r2": 0.2864,
+        "mape": 14.8203
+      }
+    },
+    "lightgbm": {
+      "3": {
+        "mae": 4.5606,
+        "rmse": 8.2734,
+        "r2": 0.768,
+        "mape": 6.5557
+      },
+      "7": {
+        "mae": 6.7961,
+        "rmse": 11.5604,
+        "r2": 0.548,
+        "mape": 9.3167
+      },
+      "14": {
+        "mae": 7.9051,
+        "rmse": 12.6289,
+        "r2": 0.4622,
+        "mape": 10.7168
+      },
+      "30": {
+        "mae": 10.5412,
+        "rmse": 14.7678,
+        "r2": 0.2676,
+        "mape": 14.8971
+      }
+    },
+    "random_forest": {
+      "3": {
+        "mae": 4.5985,
+        "rmse": 7.9807,
+        "r2": 0.7842,
+        "mape": 6.6538
+      },
+      "7": {
+        "mae": 7.1391,
+        "rmse": 10.5057,
+        "r2": 0.6267,
+        "mape": 10.5246
+      },
+      "14": {
+        "mae": 8.4363,
+        "rmse": 11.983,
+        "r2": 0.5158,
+        "mape": 12.2946
+      },
+      "30": {
+        "mae": 9.5888,
+        "rmse": 12.9813,
+        "r2": 0.4341,
+        "mape": 14.0877
+      }
+    },
+    "catboost": {
+      "3": {
+        "mae": 5.0333,
+        "rmse": 8.2812,
+        "r2": 0.7676,
+        "mape": 7.6098
+      },
+      "7": {
+        "mae": 7.1667,
+        "rmse": 11.3646,
+        "r2": 0.5632,
+        "mape": 10.309
+      },
+      "14": {
+        "mae": 8.2668,
+        "rmse": 12.1315,
+        "r2": 0.5038,
+        "mape": 11.9579
+      },
+      "30": {
+        "mae": 9.8666,
+        "rmse": 14.2304,
+        "r2": 0.32,
+        "mape": 13.8027
+      }
+    }
+  },
+  "evaluation": {
+    "model_name": "random_forest",
+    "metrics_by_horizon": {
+      "7": {
+        "mae": 7.1391,
+        "rmse": 10.5057,
+        "r2": 0.6267,
+        "mape": 10.5246,
+        "bias": 0.236,
+        "n_samples": 328,
+        "drought_mae": 4.0295,
+        "drought_rmse": 4.6648,
+        "drought_n_samples": 185
+      }
+    },
+    "feature_importance": [
+      {
+        "feature": "FAW",
+        "importance": 3.6920292920804134
+      },
+      {
+        "feature": "Humedad_mm",
+        "importance": 3.314258669425772
+      },
+      {
+        "feature": "water_stress",
+        "importance": 1.4488978085066455
+      },
+      {
+        "feature": "day_of_year_cos",
+        "importance": 1.1592189467523213
+      },
+      {
+        "feature": "drought_index",
+        "importance": 1.0656770907472795
+      },
+      {
+        "feature": "TEMP_roll_min_30",
+        "importance": 0.953659421691822
+      },
+      {
+        "feature": "WS_roll_max_14",
+        "importance": 0.42020113730745384
+      },
+      {
+        "feature": "day_of_year",
+        "importance": 0.3939414104399374
+      },
+      {
+        "feature": "year",
+        "importance": 0.38382674403567
+      },
+      {
+        "feature": "WS_roll_max_30",
+        "importance": 0.2845585856075686
+      },
+      {
+        "feature": "RS_roll_max_30",
+        "importance": 0.2758441797917263
+      },
+      {
+        "feature": "TEMP_roll_mean_14",
+        "importance": 0.25711271524999446
+      },
+      {
+        "feature": "week_cos",
+        "importance": 0.2400418994337128
+      },
+      {
+        "feature": "WS_roll_min_30",
+        "importance": 0.23672487945742604
+      },
+      {
+        "feature": "Humedad_mm_roll_std_14",
+        "importance": 0.2302628042931202
+      },
+      {
+        "feature": "WS_roll_std_14",
+        "importance": 0.22987379879176892
+      },
+      {
+        "feature": "Humedad_mm_roll_mean_30",
+        "importance": 0.1899483140967243
+      },
+      {
+        "feature": "TEMP_roll_min_7",
+        "importance": 0.18704305574680422
+      },
+      {
+        "feature": "WS_roll_mean_14",
+        "importance": 0.1865455943083403
+      },
+      {
+        "feature": "TEMP_accum_14",
+        "importance": 0.1784088335774054
+      },
+      {
+        "feature": "WS_roll_mean_30",
+        "importance": 0.17581984583217006
+      },
+      {
+        "feature": "week",
+        "importance": 0.17328437338767969
+      },
+      {
+        "feature": "RS_roll_max_14",
+        "importance": 0.16879922771823125
+      },
+      {
+        "feature": "day_of_year_sin",
+        "importance": 0.16838153865273464
+      },
+      {
+        "feature": "RS",
+        "importance": 0.15676955569801546
+      },
+      {
+        "feature": "Humedad_mm_roll_min_14",
+        "importance": 0.1502233454320333
+      },
+      {
+        "feature": "RS_roll_mean_30",
+        "importance": 0.14958188677578532
+      },
+      {
+        "feature": "TEMP_roll_mean_30",
+        "importance": 0.14703247190602348
+      },
+      {
+        "feature": "TEMP_accum_30",
+        "importance": 0.1390312597363255
+      },
+      {
+        "feature": "RS_accum_30",
+        "importance": 0.13381766115778923
+      }
+    ]
+  },
+  "classification_metrics": {
+    "accuracy": 0.4848,
+    "f1_macro": 0.4822,
+    "f1_weighted": 0.507,
+    "confusion_matrix": [
+      [
+        55,
+        17,
+        6,
+        2
+      ],
+      [
+        26,
+        19,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        29,
+        13
+      ],
+      [
+        0,
+        0,
+        97,
+        56
+      ]
+    ],
+    "classification_report": {
+      "ahorro": {
+        "precision": 0.6790123456790124,
+        "recall": 0.6875,
+        "f1-score": 0.6832298136645962,
+        "support": 80.0
+      },
+      "equilibrio": {
+        "precision": 0.4318181818181818,
+        "recall": 0.4222222222222222,
+        "f1-score": 0.42696629213483145,
+        "support": 45.0
+      },
+      "normal": {
+        "precision": 0.2196969696969697,
+        "recall": 0.58,
+        "f1-score": 0.31868131868131866,
+        "support": 50.0
+      },
+      "intensivo": {
+        "precision": 0.7887323943661971,
+        "recall": 0.3660130718954248,
+        "f1-score": 0.5,
+        "support": 153.0
+      },
+      "accuracy": 0.4847560975609756,
+      "macro avg": {
+        "precision": 0.5298149728900903,
+        "recall": 0.5139338235294117,
+        "f1-score": 0.48221935612018657,
+        "support": 328.0
+      },
+      "weighted avg": {
+        "precision": 0.6262613129848043,
+        "recall": 0.4847560975609756,
+        "f1-score": 0.5070302871137227,
+        "support": 328.0
+      }
+    },
+    "n_samples": 328
+  }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="agrotech">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>agrotech</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAnalytics }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey:            "AIzaSyADHwAweEgTrqxbVWqkrr5rpMT6JLx91_g",
+      authDomain:        "app3-bf300.firebaseapp.com",
+      projectId:         "app3-bf300",
+      storageBucket:     "app3-bf300.firebasestorage.app",
+      messagingSenderId: "298029391170",
+      appId:             "1:298029391170:web:0c01bf53fe3ea443b6fcdb",
+      measurementId:     "G-RZJ9XSK9Z9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+fastapi uvicorn firebase-admin requests pandas numpy scikit-learn python-multipart
